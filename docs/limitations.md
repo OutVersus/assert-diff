@@ -7,7 +7,7 @@ Assert Diff is an early static review aid. Its rules describe syntactic changes,
 - Renaming or moving a test is reported as AD001. The tool does not infer equivalence across names or files.
 - Combining two assertions into one can trigger AD002 even when behavior is preserved.
 - Strengthening an expectation can trigger AD003. The tool cannot generally order assertion strength.
-- Platform-specific skips and intentional xfails trigger AD004 when added or modified.
+- Platform-specific skips and intentional xfails trigger AD004 when added or modified. A type-only `pytestmark` declaration is quiet; a subsequent top-level assignment is still checked.
 - Moving literal parameter cases into a shared variable triggers AD005 because the case count becomes unknown.
 - Changing only a unittest assertion's message can trigger AD003 because the whole call is compared. Python `assert` messages are excluded.
 
