@@ -113,7 +113,7 @@ def parse_tests(source: str, filename: str = "<source>") -> dict[str, Test]:
 
     module_controls = []
     for node in tree.body:
-        if isinstance(node, (ast.Assign, ast.AnnAssign)):
+        if isinstance(node, (ast.Assign, ast.AnnAssign)) and node.value is not None:
             targets = node.targets if isinstance(node, ast.Assign) else [node.target]
             if any(isinstance(t, ast.Name) and t.id == "pytestmark" for t in targets):
                 module_controls.extend(n for n in ast.walk(node.value) if isinstance(n, (ast.Call, ast.Attribute)) and control(n))
