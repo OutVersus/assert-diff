@@ -79,7 +79,7 @@ Formatting, comments, assertion messages, reordering assertions, and adding asse
 - Discovers `test_*.py`, `*_test.py`, and `conftest.py` recursively.
 - Recognizes `test*` functions and methods, including async tests.
 - Checks Python `assert`, `self.assert*`, `pytest.raises`, and `pytest.warns` syntax.
-- Handles common top-level import aliases, plus function, class, and module skip markers.
+- Handles common top-level import aliases, plus function, class, and module skip markers. A bare type annotation for `pytestmark` does not set a marker.
 - Ignores virtual environments, Git internals, `node_modules`, and build directories.
 - Reads Python encoding declarations; limits each source file to 2 MiB.
 - Does not import your source, run tests, install dependencies, or contact a server.

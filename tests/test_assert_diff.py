@@ -196,6 +196,25 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertEqual(json.loads(text)['summary']['errors'], 1)
 
+    def test_annotation_only_pytestmark_is_quiet(self):
+        original = (self.before / 'test_sample.py').read_text(encoding='utf-8')
+        (self.after / 'test_sample.py').write_text(
+            'pytestmark: list[object]\n' + original, encoding='utf-8')
+        code, text = self.cli('compare', self.before, self.after,
+                              '--format', 'json', '--fail-on', 'findings')
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(text)['findings'], [])
+
+    def test_pytestmark_assignment_after_annotation_still_detected(self):
+        original = (self.before / 'test_sample.py').read_text(encoding='utf-8')
+        (self.after / 'test_sample.py').write_text(
+            'import pytest\npytestmark: list[object]\n'
+            'pytestmark = [pytest.mark.skip]\n' + original, encoding='utf-8')
+        code, text = self.cli('compare', self.before, self.after,
+                              '--format', 'json', '--fail-on', 'findings')
+        self.assertEqual(code, 1)
+        self.assertEqual([f['rule'] for f in json.loads(text)['findings']], ['AD004'])
+
     def test_source_encoding(self):
         (self.after / 'test_latin.py').write_bytes(b'# coding: latin-1\ndef test_caf\xe9():\n assert True\n')
         code, text = self.cli('compare', self.before, self.after, '--format', 'json')
